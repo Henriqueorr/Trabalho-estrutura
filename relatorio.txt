@@ -1,0 +1,115 @@
+Documentação do Projeto: Sistema DataJud - TJDFT
+Visão Geral
+Este projeto é um sistema em C para análise de dados de processos judiciais do TJDFT, a 
+partir de arquivos CSV. Ele permite carregar, consultar, filtrar e gerar relatórios sobre 
+os processos, com foco em indicadores como violência doméstica, feminicídio, causas ambientais,
+quilombolas, indígenas, infância e juventude, além de calcular metas e gerar arquivos de 
+saída.
+
+Estrutura dos Arquivos
+main.c: Ponto de entrada do sistema, interface de menu e interação com o usuário.
+processo.h: Definições de estruturas, constantes e protótipos das funções.
+processo.c: Implementação das funções de manipulação, análise e geração de relatórios dos
+ processos.
+
+Estruturas Principais
+Processo
+Representa um processo judicial, com campos como:
+
+Identificadores (id_processo, numero_sigilo, sigla_grau, etc.)
+Datas (dt_recebimento, dt_resolvido)
+Indicadores (flag_violencia_domestica, flag_feminicidio, etc.)
+Métricas para cálculo de metas (cnm1, julgadom1, desm1, susm1, etc.)
+
+ListaProcessos
+Estrutura dinâmica para armazenar todos os processos carregados do 
+CSV:
+
+Ponteiro para vetor de Processo
+Total de processos carregados
+Capacidade máxima
+
+Funcionalidades
+1. Carregamento de Dados
+O usuário informa o nome do arquivo CSV (ou pressiona Enter para 
+usar o padrão TJDFT_amostra.csv).
+O sistema lê o arquivo, ignora o cabeçalho e armazena cada linha
+como um Processo na lista.
+Caso o arquivo não seja encontrado, exibe mensagem de erro.
+
+2. Menu de Operações
+O sistema apresenta um menu com as seguintes opções:
+
+Contar total de processos
+Exibe o número total de processos carregados.
+
+Buscar último OJ por ID
+Busca o órgão julgador mais recente de um processo pelo seu ID.
+
+Encontrar processo mais antigo
+Retorna o ID do processo com a data de recebimento mais antiga.
+
+Contar violência doméstica
+Conta processos marcados com flag de violência doméstica.
+
+Contar feminicídio
+Conta processos marcados com flag de feminicídio.
+
+Contar causas ambientais
+Conta processos ambientais.
+
+Contar causas quilombolas
+Conta processos relacionados a quilombolas.
+
+Contar causas indígenas
+Conta processos relacionados a indígenas.
+
+Contar infância e juventude
+Conta processos da infância e juventude.
+
+Calcular dias de tramitação
+Calcula a diferença em dias entre duas datas informadas.
+
+Calcular cumprimento da Meta 1
+Calcula o percentual de cumprimento da Meta 1 do CNJ.
+
+Gerar CSV de processos julgados (Meta 1)
+Gera um arquivo CSV com processos julgados para a Meta 1.
+
+Executar todos os relatórios
+Executa e exibe todos os relatórios acima de uma vez.
+
+Sair
+Encerra o sistema.
+
+Fluxo de Execução
+Inicialização
+O sistema solicita o nome do arquivo CSV e carrega os dados.
+
+Menu Interativo
+O usuário escolhe as opções desejadas, podendo executar consultas e
+gerar relatórios.
+
+Finalização
+Ao sair, o sistema libera a memória alocada e encerra.
+
+Observações Técnicas
+O sistema utiliza alocação dinâmica para suportar grandes volumes 
+de dados.
+As datas são comparadas como strings no formato YYYY-MM-DD.
+O cálculo de dias de tramitação é aproximado (considera 30 dias por
+mês e 365 por ano).
+O arquivo CSV de entrada deve estar no mesmo diretório do executável
+ ou ser informado o caminho correto.
+O arquivo de saída dos julgados da Meta 1 é gerado como 
+processos_julgados_meta1.csv.
+
+Como Compilar e Executar
+Compilar:
+gcc -o programa main.c processo.c
+
+Executar:
+./programa.exe
+
+Ao iniciar, informe o nome do arquivo CSV ou pressione Enter para 
+usar o TJDFT_amostra.csv.
